@@ -9,7 +9,6 @@ import {
   Put,
   Query,
   UnauthorizedException,
-  UseGuards,
 } from '@nestjs/common';
 import { HomeService } from './home.service';
 import {
@@ -20,7 +19,6 @@ import {
 } from './dtos/home.dto';
 import { Property_Type, UserType as UserInfoType } from '@prisma/client';
 import { User, UserType } from '../user/decorators/user.decorator';
-import { AuthGuards } from 'src/guards/auth.guards';
 import { Roles } from '../decorator/roles.decorator';
 
 @Controller('home')
@@ -73,7 +71,6 @@ export class HomeController {
     @Body() body: UpdateHomeDto,
     @User() user: UserType,
   ) {
-
     const realtor = await this.homeService.getRealtorHomes(id);
 
     if (realtor.id !== user.id) {
